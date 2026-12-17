@@ -1,0 +1,944 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>a little world of my own ♡</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Courier+Prime&family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Caveat:wght@500;600&display=swap');
+
+:root {
+ --wine:#64152d;
+ --red:#8c2342;
+ --pink:#b77b8c;
+ --cream:#f5eee8;
+ --paper:#fffaf4;
+ --black:#171116;
+ --grey:#b7a7a5;
+ --line:#d9c6c3;
+}
+
+*{box-sizing:border-box}
+
+html{scroll-behavior:smooth}
+
+body{
+ margin:0;
+ background-color:var(--cream);
+ background-image:radial-gradient(#d9c7c2 0.7px,transparent 0.7px);
+ background-size:8px 8px;
+ color:var(--black);
+ font-family:'Courier Prime',monospace;
+ font-size:12px;
+}
+
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+
+.site{
+ width:min(100%,1050px);
+ margin:auto;
+ padding:25px 24px 50px;
+ position:relative;
+ overflow:hidden;
+}
+
+.topline{
+ display:flex;
+ justify-content:space-between;
+ border-bottom:1px solid var(--line);
+ padding:7px 0;
+ font-size:10px;
+ letter-spacing:1px;
+ color:var(--wine);
+}
+
+.window{
+ border:2px solid var(--black);
+ background:var(--paper);
+ box-shadow:5px 5px 0 rgba(100,21,45,.18);
+}
+
+.windowbar{
+ background:var(--wine);
+ color:white;
+ padding:8px 12px;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ font-size:11px;
+}
+
+.windowdots{letter-spacing:5px}
+
+/* FIRST SCREEN */
+
+.hero{
+ min-height:650px;
+ position:relative;
+ display:grid;
+ grid-template-columns:1.05fr .95fr;
+ margin-top:30px;
+}
+
+.character-area{
+ position:relative;
+ min-height:600px;
+ display:flex;
+ align-items:flex-end;
+ justify-content:center;
+}
+
+.character-bg{
+ position:absolute;
+ inset:25px 0 0 0;
+ background:
+ radial-gradient(circle at 45% 45%,#e6d5d2 0,transparent 60%);
+}
+
+.character{
+ position:relative;
+ z-index:2;
+ width:112%;
+ max-height:630px;
+ object-fit:contain;
+ object-position:bottom center;
+ filter:contrast(1.04);
+}
+
+.character-fallback{
+ position:absolute;
+ z-index:1;
+ bottom:45px;
+ left:12%;
+ width:75%;
+ height:420px;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ text-align:center;
+ padding:30px;
+ color:var(--wine);
+ border:1px dashed var(--pink);
+ background:rgba(255,250,244,.65);
+ line-height:2;
+}
+
+.character-area img[src=""]{display:none}
+
+.sticker{
+ position:absolute;
+ z-index:4;
+ color:var(--wine);
+ font-family:'Playfair Display',serif;
+ font-size:27px;
+}
+.sticker.one{top:45px;left:10px;transform:rotate(-15deg)}
+.sticker.two{right:20px;top:170px;font-size:22px}
+.sticker.three{bottom:60px;left:20px;font-size:34px}
+
+.about{
+ position:relative;
+ z-index:5;
+ padding:38px 10px 25px 0;
+ align-self:center;
+}
+
+.backlink{
+ color:var(--wine);
+ text-align:right;
+ display:block;
+ font-size:10px;
+ margin-bottom:15px;
+}
+
+.about h1{
+ color:var(--wine);
+ font-family:'Playfair Display',serif;
+ font-size:clamp(50px,8vw,82px);
+ line-height:.9;
+ margin:0 0 15px;
+ letter-spacing:-4px;
+}
+
+.about h1 span{
+ color:var(--pink);
+ font-style:italic;
+}
+
+.mini-label{
+ background:var(--wine);
+ color:white;
+ padding:5px 9px;
+ display:inline-block;
+ font-size:10px;
+ margin:5px 0;
+}
+
+.about p{
+ line-height:1.8;
+ font-size:11px;
+ max-width:390px;
+}
+
+.about .hand{
+ font-family:'Caveat',cursive;
+ color:var(--wine);
+ font-size:22px;
+}
+
+.menu{
+ display:flex;
+ flex-wrap:wrap;
+ gap:7px;
+ margin-top:20px;
+}
+
+.menu a{
+ border:1px solid var(--line);
+ background:#fff9f5;
+ padding:6px 9px;
+ font-size:10px;
+ transition:.2s;
+}
+.menu a:hover{
+ background:var(--wine);
+ color:white;
+}
+
+.hero-bottom{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:12px;
+ position:relative;
+ z-index:5;
+ margin-top:-35px;
+ padding-left:13%;
+}
+
+.album-panel,.photo-panel{
+ background:rgba(255,250,244,.96);
+ border:1px solid var(--line);
+ box-shadow:4px 4px 0 rgba(100,21,45,.15);
+}
+
+.panel-title{
+ background:linear-gradient(90deg,var(--wine),#a44c65);
+ color:white;
+ padding:7px 10px;
+ font-size:11px;
+}
+
+.album-grid{
+ padding:12px;
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:8px;
+}
+
+.album{
+ aspect-ratio:1;
+ background:var(--wine);
+ color:white;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ text-align:center;
+ padding:5px;
+ font-size:9px;
+ overflow:hidden;
+ position:relative;
+}
+
+.album img{
+ width:100%;
+ height:100%;
+ object-fit:cover;
+ position:absolute;
+ inset:0;
+}
+.album span{
+ position:relative;
+ z-index:1;
+ text-shadow:0 1px 4px black;
+}
+
+.photo-panel img{
+ width:100%;
+ height:145px;
+ object-fit:cover;
+ display:block;
+}
+.photo-caption{
+ padding:9px;
+ font-size:10px;
+ line-height:1.7;
+}
+
+/* GENERAL SECTIONS */
+
+.section{
+ margin-top:75px;
+ position:relative;
+ scroll-margin-top:25px;
+}
+
+.section-heading{
+ display:flex;
+ align-items:center;
+ gap:12px;
+ margin-bottom:20px;
+}
+
+.section-heading h2{
+ font-family:'Playfair Display',serif;
+ font-size:38px;
+ color:var(--wine);
+ margin:0;
+ font-style:italic;
+}
+
+.section-heading span{
+ flex:1;
+ border-top:1px dashed var(--pink);
+}
+
+.small-note{
+ color:var(--wine);
+ font-size:10px;
+}
+
+.diary-layout{
+ display:grid;
+ grid-template-columns:1.3fr .7fr;
+ gap:18px;
+}
+
+.diary-paper{
+ background:#fffaf3;
+ padding:25px;
+ border:1px solid var(--line);
+ box-shadow:5px 5px 0 #dfcbd0;
+ position:relative;
+}
+
+.diary-paper:before{
+ content:"♡ MY PRIVATE PAGE ♡";
+ display:block;
+ color:var(--wine);
+ border-bottom:1px dashed var(--pink);
+ padding-bottom:10px;
+ margin-bottom:15px;
+ font-size:10px;
+}
+
+.diary-paper h3{
+ font-family:'Caveat',cursive;
+ font-size:30px;
+ color:var(--wine);
+ margin:0 0 10px;
+}
+
+.diary-paper p{line-height:1.9}
+
+textarea{
+ width:100%;
+ min-height:110px;
+ resize:vertical;
+ border:1px solid var(--line);
+ background:#fffdf9;
+ padding:12px;
+ font-family:'Courier Prime',monospace;
+ font-size:11px;
+}
+
+.btn{
+ border:0;
+ background:var(--wine);
+ color:white;
+ padding:9px 14px;
+ margin-top:8px;
+ font-size:10px;
+}
+
+.btn:hover{background:var(--black)}
+
+.diary-side{
+ background:var(--wine);
+ color:#fff6ef;
+ padding:20px;
+ line-height:2;
+}
+
+.diary-side .big{
+ font-family:'Playfair Display',serif;
+ font-size:35px;
+ font-style:italic;
+}
+
+.music-layout{
+ background:var(--black);
+ color:#fff5ed;
+ padding:24px;
+ display:grid;
+ grid-template-columns:150px 1fr;
+ gap:22px;
+ align-items:center;
+}
+
+.record{
+ width:140px;
+ aspect-ratio:1;
+ border-radius:50%;
+ background:repeating-radial-gradient(circle,#191318 0 3px,#3a3037 4px 5px);
+ display:grid;
+ place-items:center;
+ animation:spin 8s linear infinite;
+ animation-play-state:paused;
+}
+.record.playing{animation-play-state:running}
+.record:after{
+ content:"♡";
+ width:38px;height:38px;
+ background:var(--wine);
+ color:white;
+ border-radius:50%;
+ display:grid;
+ place-items:center;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.music-info h3{
+ font-family:'Playfair Display',serif;
+ font-size:27px;
+ margin:0 0 5px;
+}
+.music-info p{color:#d2b8bd;line-height:1.8}
+
+input[type=file]{
+ max-width:100%;
+ font-size:10px;
+ margin-top:10px;
+}
+
+.movie-wall{
+ display:grid;
+ grid-template-columns:repeat(5,1fr);
+ gap:12px;
+ align-items:start;
+}
+
+.movie{
+ background:#fffaf4;
+ padding:7px;
+ border:1px solid var(--line);
+ transform:rotate(-1deg);
+}
+.movie:nth-child(even){transform:rotate(2deg)}
+.movie img{
+ width:100%;
+ aspect-ratio:2/3;
+ object-fit:cover;
+ display:block;
+ background:#e5d7d2;
+}
+.movie p{
+ font-size:10px;
+ text-align:center;
+ line-height:1.5;
+ margin:8px 0 3px;
+}
+
+.garden{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:15px;
+}
+.garden-art{
+ min-height:250px;
+ padding:20px;
+ background:#ead8d7;
+ color:var(--wine);
+ display:flex;
+ flex-direction:column;
+ justify-content:space-between;
+}
+.garden-art .flower{
+ font-size:75px;
+ text-align:center;
+}
+.garden-art h3{
+ font-family:'Playfair Display',serif;
+ font-size:30px;
+ font-style:italic;
+ margin:0;
+}
+.postcard{
+ background:#fffaf4;
+ padding:22px;
+ border:1px solid var(--line);
+ transform:rotate(1deg);
+ line-height:2;
+}
+.postcard .handwriting{
+ font-family:'Caveat',cursive;
+ font-size:23px;
+ color:var(--wine);
+}
+
+.gallery-grid{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:10px;
+}
+.gallery-grid img,.gallery-grid video{
+ width:100%;
+ height:180px;
+ object-fit:cover;
+ background:#e3d3d0;
+ border:5px solid white;
+ box-shadow:0 2px 5px #c7b5b2;
+}
+
+.magazine{
+ background:var(--wine);
+ color:#fff4ed;
+ padding:24px;
+ position:relative;
+ overflow:hidden;
+}
+.magazine .masthead{
+ font-family:'Playfair Display',serif;
+ font-size:clamp(35px,7vw,65px);
+ text-align:center;
+ border-bottom:2px solid #e5bdc7;
+ padding-bottom:12px;
+}
+.magazine-content{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:20px;
+ padding-top:20px;
+}
+.magazine-content h3{
+ font-family:'Playfair Display',serif;
+ font-size:32px;
+}
+.magazine-content p{line-height:1.9}
+
+.fanlisting{
+ text-align:center;
+ border:1px dashed var(--wine);
+ padding:25px;
+ background:rgba(255,250,244,.8);
+}
+.fanlisting h3{
+ color:var(--wine);
+ font-family:'Playfair Display',serif;
+ font-size:28px;
+}
+
+.footer{
+ margin-top:90px;
+ background:var(--black);
+ color:#f8e9e5;
+ padding:25px;
+ text-align:center;
+ line-height:2;
+}
+.footer strong{
+ color:#d99baa;
+ font-family:'Playfair Display',serif;
+ font-size:24px;
+}
+
+.decor{
+ color:var(--wine);
+ position:absolute;
+ pointer-events:none;
+}
+.decor.spider{font-size:26px;right:5%;top:20px}
+.decor.star{font-size:30px;left:2%;top:30px}
+
+@media(max-width:650px){
+ .site{padding:14px 12px 35px}
+ .hero{
+  grid-template-columns:1fr 1fr;
+  min-height:450px;
+  margin-top:15px;
+ }
+ .character-area{min-height:450px}
+ .character{width:125%;max-height:470px}
+ .about{padding:25px 0 15px 5px}
+ .about h1{font-size:45px;letter-spacing:-2px}
+ .about p{font-size:10px}
+ .menu{gap:5px}
+ .menu a{font-size:9px;padding:5px}
+ .hero-bottom{
+  margin-top:-12px;
+  padding-left:3%;
+  grid-template-columns:1fr 1fr;
+  gap:8px;
+ }
+ .album-grid{gap:5px;padding:7px}
+ .photo-panel img{height:110px}
+ .section{margin-top:55px}
+ .section-heading h2{font-size:31px}
+ .diary-layout{grid-template-columns:1fr}
+ .movie-wall{grid-template-columns:repeat(3,1fr)}
+ .garden{grid-template-columns:1fr}
+ .music-layout{grid-template-columns:95px 1fr;padding:15px;gap:15px}
+ .record{width:90px}
+ .gallery-grid{grid-template-columns:repeat(2,1fr)}
+ .gallery-grid img,.gallery-grid video{height:135px}
+ .magazine-content{grid-template-columns:1fr}
+}
+
+@media(max-width:380px){
+ .hero{grid-template-columns:1fr}
+ .character-area{
+  min-height:360px;
+  max-height:390px;
+ }
+ .character{width:90%;max-height:390px}
+ .about{padding:15px 10px}
+ .hero-bottom{margin-top:10px;padding:0}
+}
+</style>
+</head>
+
+<body>
+<div class="site">
+
+<div class="topline">
+ <span>♡ PERSONAL WEBSITE ♡</span>
+ <span id="clock">loading time...</span>
+</div>
+
+<!-- FIRST SCREEN -->
+<section class="hero" id="home">
+
+ <div class="character-area">
+  <div class="character-bg"></div>
+
+  
+  
+  <img class="character"
+       src="images/anime-me.png"
+       alt="My anime character"
+       onerror="this.style.display='none'">
+
+  <span class="sticker one">✦</span>
+  <span class="sticker two">♡</span>
+  <span class="sticker three">✧</span>
+ </div>
+
+ <div class="about">
+  <a href="#home" class="backlink">⌂ back to main page</a>
+  <h1>ab<span>out</span></h1>
+
+  <div class="mini-label">♡ WELCOME TO MY LITTLE WORLD</div>
+
+  <p>
+   hi hi! i'm just a girl collecting memories, music,
+   photographs and little pieces of the world.
+   i love movies, late-night thoughts, pretty things
+   and making my own little universe on the internet.
+  </p>
+
+  <p class="hand">"a little world of my own.. ♡"</p>
+
+  <div class="menu">
+   <a href="#home">✦ home</a>
+   <a href="#diary">✦ diary</a>
+   <a href="#music">✦ music</a>
+   <a href="#movies">✦ movies</a>
+   <a href="#gallery">✦ gallery</a>
+   <a href="#magazine">✦ magazine</a>
+   <a href="#garden">✦ garden</a>
+  </div>
+ </div>
+</section>
+
+<div class="hero-bottom">
+
+ <div class="album-panel">
+  <div class="panel-title">♫ my favourite albums</div>
+  <div class="album-grid">
+   <div class="album"><span>the neighbourhood</span></div>
+   <div class="album"><span>after hours</span></div>
+   <div class="album"><span>my playlist</span></div>
+   <div class="album"><span>late night</span></div>
+   <div class="album"><span>memories</span></div>
+   <div class="album"><span>on repeat ♡</span></div>
+  </div>
+ </div>
+
+ <div class="photo-panel">
+  <div class="panel-title">▣ little moments</div>
+  <img src="gallery/photo1.jpg"
+       alt="A little moment"
+       onerror="this.style.display='none'">
+  <div class="photo-caption">
+   photographs of things i don't want to forget.
+   <br><a href="#gallery">view my gallery →</a>
+  </div>
+ </div>
+</div>
+
+<!-- DIARY -->
+<section class="section" id="diary">
+ <div class="section-heading">
+  <h2>dear diary</h2><span></span>
+ </div>
+
+ <div class="diary-layout">
+  <div class="diary-paper">
+   <h3>little thoughts &amp; memories</h3>
+   <p>
+    sometimes the smallest moments become the
+    biggest memories. this is where i leave my
+    thoughts, random ideas and things i want to remember.
+   </p>
+   <p class="small-note">✧ a page from my little diary ✧</p>
+   <textarea id="diaryInput" placeholder="write a little something here..."></textarea>
+   <button class="btn" onclick="saveDiary()">save entry ♡</button>
+   <button class="btn" onclick="clearDiary()">clear</button>
+   <p id="savedMessage"></p>
+  </div>
+
+  <div class="diary-side">
+   <div class="big">currently...</div>
+   listening to music<br>
+   collecting memories<br>
+   watching movies<br>
+   romanticising ordinary days<br>
+   <br>✦ ✧ ♡ ✧ ✦
+  </div>
+ </div>
+</section>
+
+<!-- MUSIC -->
+<section class="section" id="music">
+ <div class="section-heading">
+  <h2>now playing</h2><span></span>
+ </div>
+
+ <div class="music-layout">
+  <div class="record" id="record"></div>
+  <div class="music-info">
+   <div class="small-note">♫ MY LITTLE MUSIC CORNER</div>
+   <h3>Reflections</h3>
+   <p>The Neighbourhood<br>
+   a song for the late-night hours.</p>
+
+   <audio id="audio" controls style="width:100%"></audio>
+   <br>
+   <label>choose your audio file:</label><br>
+   <input type="file" accept="audio/*" id="audioUpload">
+  </div>
+ </div>
+</section>
+
+<!-- MOVIES -->
+<section class="section" id="movies">
+ <div class="section-heading">
+  <h2>movie shelf</h2><span></span>
+ </div>
+ <p class="small-note">films that live rent-free in my head ♡</p>
+
+ <div class="movie-wall">
+  <div class="movie">
+   <img src="posters/notebook.jpg" alt="The Notebook"
+   onerror="this.style.opacity='.15'">
+   <p>The Notebook<br>2004</p>
+  </div>
+  <div class="movie">
+   <img src="posters/howtolose.jpg" alt="How to Lose a Guy in 10 Days"
+   onerror="this.style.opacity='.15'">
+   <p>How to Lose a Guy in 10 Days<br>2003</p>
+  </div>
+  <div class="movie">
+   <img src="posters/spiderman.jpg" alt="The Amazing Spider-Man"
+   onerror="this.style.opacity='.15'">
+   <p>The Amazing Spider-Man<br>2012</p>
+  </div>
+  <div class="movie">
+   <img src="posters/mebeforeyou.jpg" alt="Me Before You"
+   onerror="this.style.opacity='.15'">
+   <p>Me Before You<br>2016</p>
+  </div>
+  <div class="movie">
+   <div style="aspect-ratio:2/3;background:#64152d;color:white;display:grid;place-items:center;text-align:center;padding:12px">
+    <span>♡<br>VOICE MAILS<br>FROM<br>ISABELLA ♡</span>
+   </div>
+   <p>Voice Mails from Isabella</p>
+  </div>
+ </div>
+</section>
+
+<!-- GARDEN -->
+<section class="section" id="garden">
+ <div class="section-heading">
+  <h2>secret garden</h2><span></span>
+ </div>
+
+ <div class="garden">
+  <div class="garden-art">
+   <div class="small-note">✿ A LITTLE PLACE TO BREATHE</div>
+   <div class="flower">✿ ❀ ✿</div>
+   <h3>let things bloom.</h3>
+  </div>
+
+  <div class="postcard">
+   <div class="small-note">A POSTCARD TO MYSELF ♡</div>
+   <p class="handwriting">
+    Dear me,<br>
+    keep dreaming. keep creating.
+    there's still so much of the world
+    waiting to be discovered.
+   </p>
+   <p>with love, me ♡</p>
+  </div>
+ </div>
+</section>
+
+<!-- GALLERY -->
+<section class="section" id="gallery">
+ <div class="section-heading">
+  <h2>little film archive</h2><span></span>
+ </div>
+
+ <p class="small-note">snapshots, tiny memories &amp; moving pictures.</p>
+
+ <div class="gallery-grid" id="galleryGrid">
+  <img src="gallery/photo1.jpg" alt="Photo 1" onerror="this.style.display='none'">
+  <img src="gallery/photo2.jpg" alt="Photo 2" onerror="this.style.display='none'">
+  <img src="gallery/photo3.jpg" alt="Photo 3" onerror="this.style.display='none'">
+  <img src="gallery/photo4.jpg" alt="Photo 4" onerror="this.style.display='none'">
+ </div>
+
+ <p>add photos or videos from your device:</p>
+ <input type="file" id="mediaUpload" accept="image/*,video/*" multiple>
+</section>
+
+<!-- MAGAZINE -->
+<section class="section" id="magazine">
+ <div class="magazine">
+  <div class="masthead">THE LITTLE THINGS</div>
+  <div class="small-note" style="color:#e7bdc7;text-align:center">
+   ISSUE NO. 001 · A COLLECTION OF ME
+  </div>
+
+  <div class="magazine-content">
+   <div>
+    <h3>the art of being yourself.</h3>
+    <p>
+     a collection of things i love, places i imagine,
+     songs i replay and moments i wish could last
+     just a little longer.
+    </p>
+   </div>
+   <div>
+    <p style="font-family:'Caveat';font-size:25px">
+     "life is made of little scenes.
+     make yours beautiful. ♡"
+    </p>
+    <p>✦ MUSIC ✦ MOVIES ✦ PHOTOGRAPHY ✦</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- FANLISTING -->
+<section class="section" id="fanlisting">
+ <div class="section-heading">
+  <h2>things i adore</h2><span></span>
+ </div>
+
+ <div class="fanlisting">
+  <h3>♡ my current universe ♡</h3>
+  <p>music · photography · movies · anime · flowers</p>
+  <p>stars · old internet · late night thoughts</p>
+  <p>✦ ✧ ♡ ✧ ✦</p>
+ </div>
+</section>
+
+<footer class="footer">
+ <strong>a little world of my own.. ♡</strong>
+ <br>
+ made with love, music and too many thoughts.
+ <br>
+ <span style="color:#c18c9c">✦ stay a little longer.. ✦</span>
+ <br>
+ <span style="font-size:10px">© my tiny corner of the internet</span>
+</footer>
+
+</div>
+
+<script>
+// CLOCK
+function updateClock(){
+ const now=new Date();
+ document.getElementById('clock').textContent=
+ now.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});
+}
+updateClock();
+setInterval(updateClock,1000);
+
+// DIARY SAVING
+const diaryInput=document.getElementById('diaryInput');
+diaryInput.value=localStorage.getItem('myLittleDiary')||'';
+
+function saveDiary(){
+ localStorage.setItem('myLittleDiary',diaryInput.value);
+ document.getElementById('savedMessage').textContent='saved in your diary ♡';
+}
+function clearDiary(){
+ diaryInput.value='';
+ localStorage.removeItem('myLittleDiary');
+ document.getElementById('savedMessage').textContent='entry cleared.';
+}
+
+// MUSIC PLAYER
+const audio=document.getElementById('audio');
+const record=document.getElementById('record');
+
+document.getElementById('audioUpload').addEventListener('change',function(){
+ const file=this.files[0];
+ if(file){
+  audio.src=URL.createObjectURL(file);
+  audio.play();
+ }
+});
+
+audio.addEventListener('play',()=>record.classList.add('playing'));
+audio.addEventListener('pause',()=>record.classList.remove('playing'));
+audio.addEventListener('ended',()=>record.classList.remove('playing'));
+
+// PHOTO AND VIDEO UPLOAD PREVIEW
+document.getElementById('mediaUpload').addEventListener('change',function(){
+ const grid=document.getElementById('galleryGrid');
+
+ Array.from(this.files).forEach(file=>{
+  const url=URL.createObjectURL(file);
+  let element;
+
+  if(file.type.startsWith('video/')){
+   element=document.createElement('video');
+   element.controls=true;
+  }else{
+   element=document.createElement('img');
+  }
+
+  element.src=url;
+  element.alt=file.name;
+  grid.appendChild(element);
+ });
+});
+</script>
+
+</body>
+</html>
